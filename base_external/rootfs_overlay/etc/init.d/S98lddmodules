@@ -1,0 +1,31 @@
+#!/bin/sh
+
+case "$1" in
+	start)
+			echo "Load the scull driver"
+			./etc/init.d/scull_load
+			
+
+			echo "Load the faulty driver"
+			./etc/init.d/module_load faulty
+
+			echo "Load the hello driver"
+			modprobe hello			
+			;;
+	stop)
+			echo "Unload the scull driver"
+			./etc/init.d/scull_unload	
+
+
+			echo "Unload the faulty driver"
+			./etc/init.d/module_unload faulty
+
+			echo "Load the hello driver"
+			rmmod hello			
+			;;
+	*)
+		echo "Usage: $0 {start|stop)"
+	exit 1
+esac
+
+
